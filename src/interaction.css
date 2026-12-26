@@ -1,0 +1,83 @@
+.topic-label,.chat-head,.chat-status,.quick-ask,#question-form,#stand{
+  display:flex;align-items:center;gap:10px
+}
+.topic-label,.chat-status{justify-content:space-between}
+#custom-topic{font-size:14px;font-weight:750;color:#12654e;padding:3px 0}
+#custom-topic:hover,#connect-groq:hover{text-decoration:underline}
+.lesson-select select{white-space:nowrap;text-overflow:ellipsis;min-width:0}
+.sheet,.sheet>*{min-width:0;overflow-wrap:anywhere}
+.editor,#suggestions,#subtopics{display:grid;gap:10px}
+.editor label{font-weight:720;color:#193932;margin-top:4px}
+.editor input,.editor textarea,#ask{
+  width:100%;min-width:0;display:block;padding:12px 14px;border:1.5px solid #c5d3c8;border-radius:13px;
+  background:#fffef9;color:#193932;font:500 16px/1.42 DM,system-ui,sans-serif;
+  user-select:text;touch-action:pan-y;resize:vertical
+}
+.editor input:focus,.editor textarea:focus,#ask:focus{outline:3px solid #d1ebda;border-color:#187859}
+.editor button:disabled,#conversation button:disabled{opacity:.52;cursor:wait}
+#suggestions:empty{display:none}
+#suggestions .subtopic{justify-content:space-between}
+#connect-groq{color:#10674e;font-size:14px}
+#connection-status{color:#944130}
+#student-hover{position:absolute;pointer-events:none;background:#173932;color:#fffdf1;padding:7px 12px;
+  border-radius:10px;font-size:13px;font-weight:700;z-index:2;box-shadow:0 4px 10px #0a181d39}
+#view.target{cursor:pointer}
+.with-chat #hint,.with-chat #prompt{display:none}
+#conversation{
+  --deep:#163d34;position:absolute;z-index:2;top:50%;translate:0 -50%;
+  background:#fffaf0;color:var(--deep);width:clamp(325px,26vw,390px);
+  max-height:calc(100dvh - 242px);padding:17px;border:1px solid #fff9df;
+  border-radius:22px;box-shadow:0 14px 48px #1d2c3152;
+  display:flex;flex-direction:column;gap:13px;overflow:auto;touch-action:pan-y;overscroll-behavior:contain
+}
+#conversation[data-dock=left]{left:var(--edge)}
+#conversation[data-dock=right]{right:var(--edge)}
+.student-initial,.chat-head button,#send-question{display:grid;place-items:center;width:40px;height:40px;flex:none;border-radius:15px}
+.student-initial{font-size:20px;font-weight:800;background:#ffda88}
+.chat-name{display:grid}
+#student-name{font-size:20px;letter-spacing:-.55px;line-height:1.2}
+#student-role{font-size:13px;font-weight:540;color:#4c6b5e}
+.chat-head button{width:33px;height:33px;background:#e6ede3;border-radius:50%;margin-left:auto}
+.chat-head button i{width:17px}
+.chat-status>div{flex:1}
+#student-state{font-size:12px;font-weight:660}
+.attention{display:block;width:100%;height:5px;margin-top:5px;border-radius:6px;background:#e2e5d6}
+#attention-fill{height:100%;display:block;border-radius:inherit;transition:width .22s}
+#stand{font-size:13px;background:#ffcf70;min-height:37px;justify-content:center;padding:6px 12px;border-radius:12px;gap:6px}
+#stand i{width:17px}
+#stand[aria-pressed=true]{background:#d9eee1}
+#dialogue{min-height:54px;max-height:clamp(110px,23vh,260px);overflow:auto;overscroll-behavior:contain;
+  display:flex;flex-direction:column;gap:7px;font-size:14px;line-height:1.42;user-select:text}
+#dialogue p{max-width:94%;border-radius:13px;padding:10px 13px;overflow-wrap:anywhere}
+#dialogue .observation{padding:2px 0;color:#577067;font-size:13px}
+#dialogue .student-line{background:#e0f1e5;align-self:flex-start;border-bottom-left-radius:4px}
+#dialogue .teacher-line{background:#185c49;color:white;align-self:flex-end;border-bottom-right-radius:4px}
+#dialogue .pending{font-style:italic}
+.quick-ask{gap:6px}
+.quick-ask button{flex:1;font-size:12px;color:#145841;border:1px solid #b7cbbc;border-radius:12px;padding:8px 3px;min-height:35px}
+.quick-ask button:hover{background:#e4eee1}
+#question-form{gap:7px}
+#ask{font-size:15px;padding:9px 10px;resize:none}
+#send-question{background:#175e48;color:white}
+#answer-source{font-size:11px;color:#49665b}
+@media(max-height:690px) and (min-width:761px){
+  #conversation{top:91px;max-height:calc(100dvh - 108px);translate:none;gap:8px;padding:13px}
+  #dialogue{max-height:120px}
+}
+@media(max-width:760px){
+  #conversation[data-dock]{
+    width:min(95vw,430px);left:50%;right:auto;top:auto;bottom:max(10px,env(safe-area-inset-bottom));
+    translate:-50% 0;max-height:min(47dvh,425px);gap:8px;padding:12px 14px;border-radius:18px
+  }
+  .with-chat .bottom{visibility:hidden}
+  #dialogue{max-height:125px}
+  #student-name{font-size:18px}
+  #ask{font-size:16px}
+  #conversation:focus-within{max-height:min(66dvh,445px)}
+}
+@media(max-height:490px){
+  #conversation[data-dock]{top:10px;max-height:calc(100dvh - 20px);width:min(355px,94vw);bottom:auto;translate:none;left:auto;right:10px}
+  #conversation[data-dock=left]{left:10px;right:auto}
+  #conversation>*{flex-shrink:0}
+}
+@media(max-width:375px){#custom-topic{font-size:13px}}
